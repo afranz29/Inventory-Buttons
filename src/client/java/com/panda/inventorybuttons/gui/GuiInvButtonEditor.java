@@ -13,7 +13,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
 import com.panda.inventorybuttons.InventoryButtons;
 import com.panda.inventorybuttons.util.HypixelItemManager;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.awt.Point;
 import java.nio.charset.StandardCharsets;
@@ -1065,7 +1065,7 @@ public class GuiInvButtonEditor extends Screen {
             }
         }
 
-        if (button == 1) {
+        if (button == InputConstants.MOUSE_BUTTON_RIGHT) {
             int relX = (int)mouseX - guiLeft;
             int relY = (int)mouseY - guiTop;
             InventoryButtons.CustomButtonData newBtn = new InventoryButtons.CustomButtonData(relX, relY, "/cmd", "minecraft:stone");
@@ -1269,18 +1269,18 @@ public class GuiInvButtonEditor extends Screen {
         boolean inputsFocused = (isEditorOpen && (commandTextField.isFocused() || iconTextField.isFocused() || addSkullField.isFocused()))
                 || (isSavePanelOpen && saveProfileField.isFocused());
 
-        if (input.key() == GLFW.GLFW_KEY_S && !inputsFocused) {
+        if (input.key() == InputConstants.KEY_S && !inputsFocused) {
             this.localGridSnap = !this.localGridSnap;
             return true;
         }
 
         if (isSavePanelOpen) {
-            if (input.key() == GLFW.GLFW_KEY_ESCAPE) {
+            if (input.key() == InputConstants.KEY_ESCAPE) {
                 isSavePanelOpen = false;
                 saveProfileField.setFocused(false);
                 return true;
             }
-            if (input.key() == GLFW.GLFW_KEY_ENTER || input.key() == GLFW.GLFW_KEY_KP_ENTER) {
+            if (input.key() == InputConstants.KEY_RETURN || input.key() == InputConstants.KEY_NUMPADENTER) {
                 String name = saveProfileField.getValue().trim();
                 if (!name.isEmpty()) {
                     InventoryButtons.saveProfile(name);
@@ -1299,12 +1299,12 @@ public class GuiInvButtonEditor extends Screen {
             if (isEditorOpen) {
                 if (commandTextField.isFocused()) {
                     if (commandSuggestor.keyPressed(input)) return true;
-                    if (input.key() == GLFW.GLFW_KEY_TAB) {
+                    if (input.key() == InputConstants.KEY_TAB) {
                         // No suggestions ready yet: ask for them instead of cycling widget focus.
                         commandSuggestor.refresh();
                         return true;
                     }
-                    if (input.key() == GLFW.GLFW_KEY_BACKSPACE) {
+                    if (input.key() == InputConstants.KEY_BACKSPACE) {
                         String txt = commandTextField.getValue();
                         int cursor = commandTextField.getCursorPosition();
                         if (txt.equals("/") || (cursor <= 1 && commandTextField.getHighlighted().isEmpty())) {
@@ -1316,7 +1316,7 @@ public class GuiInvButtonEditor extends Screen {
                 if (iconTextField.isFocused()) return iconTextField.keyPressed(input);
                 if (addSkullField.isFocused()) return addSkullField.keyPressed(input);
             }
-            if (input.key() == GLFW.GLFW_KEY_DELETE || input.key() == GLFW.GLFW_KEY_BACKSPACE) {
+            if (input.key() == InputConstants.KEY_DELETE || input.key() == InputConstants.KEY_BACKSPACE) {
                 if (!isEditorOpen || (!commandTextField.isFocused() && !iconTextField.isFocused() && !addSkullField.isFocused())) {
                     InventoryButtons.instance.buttons.remove(editingButton);
                     editingButton = null;

@@ -5,13 +5,14 @@
 
 package com.panda.inventorybuttons.gui;
 
+import com.mojang.blaze3d.Blaze3D;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Util;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -54,7 +55,7 @@ public class GuiInvButtonMenu extends Screen {
             if (!file.exists()) {
                 file.mkdirs();
             }
-            Util.getPlatform().openFile(file);
+            Blaze3D.openPath(configDir);
         }));
     }
 
@@ -89,7 +90,7 @@ public class GuiInvButtonMenu extends Screen {
         double mouseY = click.y();
         int button = click.button();
 
-        if (button == 0) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT) {
             for (MenuButton btn : menuButtons) {
                 if (mouseX >= btn.x && mouseX < btn.x + btn.width &&
                         mouseY >= btn.y && mouseY < btn.y + btn.height) {

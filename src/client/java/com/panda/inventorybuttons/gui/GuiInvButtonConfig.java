@@ -6,7 +6,7 @@
 package com.panda.inventorybuttons.gui;
 
 import com.panda.inventorybuttons.InventoryButtons;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -254,7 +254,7 @@ public class GuiInvButtonConfig extends Screen {
         double mouseY = click.y();
         int button = click.button();
 
-        if (button == 0) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT) {
             int tabW = boxW / 2;
             if (mouseY >= boxY && mouseY < boxY + 16) {
                 if (mouseX >= boxX && mouseX < boxX + tabW) {
@@ -335,7 +335,7 @@ public class GuiInvButtonConfig extends Screen {
 
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent input) {
-        if (input.key() == GLFW.GLFW_KEY_ESCAPE && !profileNameField.isFocused()) {
+        if (input.key() == InputConstants.KEY_ESCAPE && !profileNameField.isFocused()) {
             this.onClose();
             return true;
         }
