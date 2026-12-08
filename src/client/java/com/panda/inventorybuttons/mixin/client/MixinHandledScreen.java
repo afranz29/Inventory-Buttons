@@ -5,6 +5,7 @@
 
 package com.panda.inventorybuttons.mixin.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.panda.inventorybuttons.InventoryButtons;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -143,7 +144,7 @@ public abstract class MixinHandledScreen extends Screen {
             return;
         }
 
-        if (button == 0 && (Object)this instanceof AbstractContainerScreen) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT && (Object)this instanceof AbstractContainerScreen) {
             HandledScreenAccessor accessor = (HandledScreenAccessor) this;
             int guiLeft = accessor.getXPosition();
             int guiTop = accessor.getYPosition();
